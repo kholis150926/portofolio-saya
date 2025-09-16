@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Nurkholis Hidayat | Portofolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0f172a;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1), 0 10px 10px -5px rgba(59, 130, 246, 0.04);
+        }
+
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4f46e5;
+        }
+
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4f46e5;
+        }
+
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-container {
+            transition: all 0.3s ease;
+        }
+
+        .motorcycle-icon {
+            animation: drive 10s linear infinite;
+        }
+
+        @keyframes drive {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(1000%); }
+        }
+
+        /* Styling baru untuk foto profil tunggal */
+        #profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9999px; /* rounded-full */
+            border: 4px solid rgba(59, 130, 246, 0.3); /* border-blue-500/30 */
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-sm border-b border-slate-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-xl">MNH</span>
+                </div>
+                <span class="text-white font-bold text-xl">😊😊😊</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-white transition">Beranda</a>
+                <a href="#about" class="text-gray-300 hover:text-white transition">Tentang</a>
+                <a href="#education" class="text-gray-300 hover:text-white transition">Pendidikan</a>
+                <a href="#skills" class="text-gray-300 hover:text-white transition">Keahlian</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition">Proyek</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition">Kontak</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center">
+                    <span class="mr-2 text-sm text-gray-300">Pengguna</span>
+                    <div class="relative inline-block w-12 align-middle select-none">
+                        <input type="checkbox" id="mode-toggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                        <label for="mode-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-700 cursor-pointer"></label>
+                    </div>
+                    <span class="ml-2 text-sm text-gray-300">Admin</span>
+                </div>
+
+                <button class="md:hidden text-white" id="mobile-menu-button">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-2">
+                <a href="#home" class="text-gray-300 hover:text-white transition py-2">Beranda</a>
+                <a href="#about" class="text-gray-300 hover:text-white transition py-2">Tentang</a>
+                <a href="#education" class="text-gray-300 hover:text-white transition py-2">Pendidikan</a>
+                <a href="#skills" class="text-gray-300 hover:text-white transition py-2">Keahlian</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition py-2">Proyek</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition py-2">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-28 pb-20 relative overflow-hidden">
+        <div class="absolute top-40 left-0 motorcycle-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(59, 130, 246, 0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-truck"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </div>
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        <span class="gradient-text">Muhammad Nurkholis Hidayat</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Teknik Informatika & Penggemar Sepeda Motor
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-600/20 flex items-center justify-center overflow-hidden">
+                        <img id="profile-image" src="" alt="Foto Profil" class="hidden">
+                        <svg id="default-profile-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="w-40 h-40 text-blue-500/70">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+
+                        <div id="admin-profile-controls" class="absolute bottom-3 left-9 right-9 p-5 bg-slate-900/50 rounded-b-full text-center hidden">
+                            <input type="file" id="profile-upload" accept="image/*" class="hidden">
+                            <label for="profile-upload" class="cursor-pointer text-white text-sm font-medium hover:text-blue-400 transition mr-4">
+                                <i data-feather="camera" class="inline-block mr-1"></i> Tambah
+                            </label>
+                            <button id="delete-profile-img" class="cursor-pointer text-white text-sm font-medium hover:text-red-400 transition hidden">
+                                <i data-feather="trash-2" class="inline-block mr-1"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-slate-800/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Tentang Saya</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <div class="bg-slate-700/50 rounded-2xl p-6 border border-slate-600/50">
+                        <div class="flex items-center mb-6">
+                            <div class="p-3 rounded-lg bg-blue-500/20 mr-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white">Informasi Pribadi</h3>
+                        </div>
+
+                        <div class="space-y-4 text-gray-300">
+                            <div class="flex">
+                                <span class="w-24 font-medium">Nama:</span>
+                                <span>Muhammad Nurkholis Hidayat</span>
+                            </div>
+                            <div class="flex">
+                                <span class="w-24 font-medium">Umur:</span>
+                                <span>19 Tahun</span>
+                            </div>
+                            <div class="flex">
+                                <span class="w-24 font-medium">Lokasi:</span>
+                                <span>Samarinda, Kalimantan Timur, Indonesia</span>
+                            </div>
+                            <div class="flex">
+                                <span class="w-24 font-medium">Email:</span>
+                                <span>muhammadnurkholishidayat@gmail.com</span>
+                            </div>
+                            <div class="flex">
+                                <span class="w-24 font-medium">Telepon:</span>
+                                <span>+62 853 8901 2740</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold text-white mb-4">Teknik Informatika & Penggemar Sepeda Motor</h3>
+                    <p class="text-gray-300 mb-6">
+                        Saya seorang mahasiswa informatika yang penuh semangat belajar mengembangkan sebuah web, rekayasa perangkat lunak, dan analisis data. Dengan pengalaman baru 8 bulan di industri teknologi, saya masih dalam tahap belajar memahami.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        Di luar kegiatan coding, saya adalah penggemar kendaraan roda dua. Saya suka menjelajahi tempat-tempat baru dengan motor saya. Gairah ganda saya terhadap teknologi dan sepeda motor ini memberikan saya perspektif unik dalam pemecahan masalah dan kreativitas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Riwayat Pendidikan</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="relative">
+                    <div class="hidden md:block absolute top-0 left-1/2 w-0.5 h-full bg-slate-700"></div>
+
+                    <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 md:w-5/12"></div>
+                        <div class="z-10 flex items-center order-1 bg-blue-500 shadow-xl w-8 h-8 rounded-full">
+                            <i data-feather="briefcase" class="w-4 h-4 mx-auto text-white"></i>
+                        </div>
+                        <div class="order-1 bg-slate-800/50 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 border border-slate-700/50">
+                            <p class="text-sm text-blue-400 font-medium">2024 - Sekarang</p>
+                            <h3 class="font-bold text-white text-lg">Universitas Muhammadiyah Kalimantan Timur</h3>
+                            <p class="text-gray-300">Mahasiswa S1 Teknik Informatika</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                        <div class="order-1 md:w-5/12"></div>
+                        <div class="z-10 flex items-center order-1 bg-blue-500 shadow-xl w-8 h-8 rounded-full">
+                           <i data-feather="book-open" class="w-4 h-4 mx-auto text-white"></i>
+                        </div>
+                        <div class="order-1 bg-slate-800/50 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 border border-slate-700/50">
+                            <p class="text-sm text-blue-400 font-medium">2021-2024</p>
+                            <h3 class="font-bold text-white text-lg">MA Nur Annisa Kartanegara</h3>
+                            <p class="text-gray-300">Jurusan MIPA</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 md:w-5/12"></div>
+                        <div class="z-10 flex items-center order-1 bg-blue-500 shadow-xl w-8 h-8 rounded-full">
+                            <i data-feather="book" class="w-4 h-4 mx-auto text-white"></i>
+                        </div>
+                        <div class="order-1 bg-slate-800/50 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 border border-slate-700/50">
+                            <p class="text-sm text-blue-400 font-medium">2018 - 2021</p>
+                            <h3 class="font-bold text-white text-lg">SMP Islam Nurannisa</h3>
+                            <p class="text-gray-300"></p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                        <div class="order-1 md:w-5/12"></div>
+                        <div class="z-10 flex items-center order-1 bg-blue-500 shadow-xl w-8 h-8 rounded-full">
+                            <i data-feather="edit-3" class="w-4 h-4 mx-auto text-white"></i>
+                        </div>
+                        <div class="order-1 bg-slate-800/50 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 border border-slate-700/50">
+                            <p class="text-sm text-blue-400 font-medium">2012 - 2018</p>
+                            <h3 class="font-bold text-white text-lg">SDN 004 Karangan</h3>
+                            <p class="text-gray-300"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-slate-800/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Keahlian Saya</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50">
+                    <div class="flex items-center mb-8">
+                        <div class="p-3 rounded-lg bg-blue-500/20 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-code"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Keahlian Teknis</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">HTML/CSS</span>
+                                <span class="text-blue-400">10%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 10%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">JavaScript</span>
+                                <span class="text-blue-400">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">React</span>
+                                <span class="text-blue-400">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Node.js</span>
+                                <span class="text-blue-400">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Python</span>
+                                <span class="text-blue-400">30%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50">
+                    <div class="flex items-center mb-8">
+                        <div class="p-3 rounded-lg bg-purple-500/20 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Pengetahuan Sepeda Motor</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Perawatan Sepeda Motor</span>
+                                <span class="text-purple-400">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Pemecahan Masalah Mesin</span>
+                                <span class="text-purple-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Kustomisasi Sepeda Motor</span>
+                                <span class="text-purple-400">10%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 10%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Touring Jarak Jauh</span>
+                                <span class="text-purple-400">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Keamanan Sepeda Motor</span>
+                                <span class="text-purple-400">100%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Proyek Saya</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+
+            <div id="admin-controls" class="mb-8 hidden">
+                <div class="flex justify-end">
+                    <button id="add-project-btn" class="flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus mr-2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Tambah Proyek Baru
+                    </button>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-slate-800/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Hubungi Saya</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 flex flex-col items-center text-center">
+                        <div class="p-4 rounded-full bg-blue-500/20 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Email</h3>
+                        <p class="text-gray-300">muhammadnurkholishidayat@gmail.com</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 flex flex-col items-center text-center">
+                        <div class="p-4 rounded-full bg-purple-500/20 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Telepon</h3>
+                        <p class="text-gray-300">+62 853 8901 2740</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700/50 flex flex-col items-center text-center">
+                        <div class="p-4 rounded-full bg-green-500/20 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-map-pin"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Lokasi</h3>
+                        <p class="text-gray-300">Samarinda, Kalimantan Timur, Indonesia</p>
+                    </div>
+                </div>
+    </section>
+
+    <footer class="py-8 bg-slate-900 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-400">
+                <p>&copy; 2025 Muhammad Nurkholis Hidayat. Semua Hak Dilindungi.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="https://github.com/nurkholis74" class="hover:text-white transition" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3S18.73 2 12 2c-6.73 0-8 1-8 1A5.07 5.07 0 0 0 3 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhammad-nurkholis-hidayat-907106297/" class="hover:text-white transition" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </a>
+                    <a href="https://instagram.com/mnh_idyt" class="hover:text-white transition" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://www.facebook.com/mnh74" class="hover:text-white transition" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.588-1.333h2.412v-3.996h-3.29c-3.155 0-4.71 1.45-4.71 4.695v2.305z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/6285389012740" class="hover:text-white transition" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.57-3.847-1.57-5.93 0-6.566 5.343-11.908 11.909-11.908 3.298 0 6.331 1.341 8.657 3.668 2.327 2.328 3.668 5.361 3.668 8.657 0 6.566-5.343 11.909-11.909 11.909h-.003c-1.95 0-3.847-.506-5.495-1.464l-6.307 1.654zM12 20.151c1.68 0 3.32-.455 4.757-1.328l.942-.559 3.016.79-1.077 2.918.502.261c1.378.867 2.973 1.353 4.63.15 3.875-3.048 5.432-8.527 3.655-12.784-1.777-4.257-6.905-6.54-11.163-4.763s-6.54 6.905-4.763 11.163z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="project-modal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-[9999] opacity-0 pointer-events-none">
+        <div class="modal-container bg-slate-800 rounded-lg p-8 w-full max-w-md scale-95 opacity-0 transform transition-all duration-300 ease-in-out">
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-6">Tambah Proyek Baru</h3>
+            <form id="project-form" class="space-y-4">
+                <div>
+                    <label for="project-title" class="block text-gray-300 text-sm font-bold mb-2">Judul Proyek:</label>
+                    <input type="text" id="project-title" class="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-900 text-gray-300 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" required>
+                </div>
+                <div>
+                    <label for="project-description" class="block text-gray-300 text-sm font-bold mb-2">Deskripsi:</label>
+                    <textarea id="project-description" class="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-900 text-gray-300 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500 h-24" required></textarea>
+                </div>
+                <div>
+                    <label for="project-image" class="block text-gray-300 text-sm font-bold mb-2">URL Gambar Proyek:</label>
+                    <input type="url" id="project-image" class="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-900 text-gray-300 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" placeholder="Contoh: https://example.com/project.jpg">
+                    <p class="text-xs text-gray-500 mt-1">Gunakan URL gambar langsung (misal dari Imgur, Google Photos).</p>
+                </div>
+                <div>
+                    <label for="project-link" class="block text-gray-300 text-sm font-bold mb-2">Link Proyek (Opsional):</label>
+                    <input type="url" id="project-link" class="shadow appearance-none border border-slate-700 rounded w-full py-2 px-3 bg-slate-900 text-gray-300 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500" placeholder="Contoh: https://github.com/yourproject">
+                </div>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" id="cancel-project-btn" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition">Batal</button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition">Simpan Proyek</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mode Admin Toggle
+        const modeToggle = document.getElementById('mode-toggle');
+        const adminProfileControls = document.getElementById('admin-profile-controls');
+        const deleteProfileImgButton = document.getElementById('delete-profile-img');
+        const adminControls = document.getElementById('admin-controls'); // Controls for Projects section
+
+        // Profile Image Elements
+        const profileImage = document.getElementById('profile-image');
+        const defaultProfileIcon = document.getElementById('default-profile-icon');
+        const profileUpload = document.getElementById('profile-upload');
+
+        // Projects Elements
+        const projectsGrid = document.getElementById('projects-grid');
+        const addProjectBtn = document.getElementById('add-project-btn');
+        const projectModal = document.getElementById('project-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const projectForm = document.getElementById('project-form');
+        const cancelProjectBtn = document.getElementById('cancel-project-btn');
+        const projectTitleInput = document.getElementById('project-title');
+        const projectDescriptionInput = document.getElementById('project-description');
+        const projectImageInput = document.getElementById('project-image');
+        const projectLinkInput = document.getElementById('project-link');
+
+        let currentProjects = JSON.parse(localStorage.getItem('myProjects')) || [];
+        let currentProfileImage = localStorage.getItem('profileImage');
+
+        // --- Functions for Profile Management ---
+
+        function updateProfileDisplay() {
+            if (currentProfileImage) {
+                profileImage.src = currentProfileImage;
+                profileImage.classList.remove('hidden');
+                defaultProfileIcon.classList.add('hidden');
+                if (modeToggle.checked) { // Only show delete if in admin mode and image exists
+                    deleteProfileImgButton.classList.remove('hidden');
+                }
+            } else {
+                profileImage.classList.add('hidden');
+                defaultProfileIcon.classList.remove('hidden');
+                deleteProfileImgButton.classList.add('hidden');
+            }
+        }
+
+        profileUpload.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    currentProfileImage = e.target.result;
+                    localStorage.setItem('profileImage', currentProfileImage);
+                    updateProfileDisplay();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        deleteProfileImgButton.addEventListener('click', () => {
+            if (confirm('Apakah Anda yakin ingin menghapus foto profil ini?')) {
+                currentProfileImage = null;
+                localStorage.removeItem('profileImage');
+                updateProfileDisplay();
+            }
+        });
+
+        // --- Functions for Project Management ---
+
+        function renderProjects() {
+            projectsGrid.innerHTML = ''; // Bersihkan grid sebelum render ulang
+            if (currentProjects.length === 0 && !modeToggle.checked) {
+                projectsGrid.innerHTML = `
+                    <div class="md:col-span-3 text-center text-gray-400 py-10">
+                        Belum ada proyek yang ditambahkan.
+                    </div>
+                `;
+                return;
+            }
+
+            currentProjects.forEach((project, index) => {
+                const projectCard = document.createElement('div');
+                projectCard.classList.add('bg-slate-800/50', 'rounded-2xl', 'p-6', 'border', 'border-slate-700/50', 'card');
+                projectCard.setAttribute('data-id', index);
+
+                let projectImageHtml = project.image ? `<img src="${project.image}" alt="${project.title}" class="w-full h-48 object-cover rounded-lg mb-4">` : `<div class="w-full h-48 bg-slate-700 rounded-lg mb-4 flex items-center justify-center text-gray-400">Tidak ada gambar</div>`;
+                let projectLinkHtml = project.link ? `<a href="${project.link}" target="_blank" class="text-blue-400 hover:text-blue-300 transition text-sm flex items-center mt-2"><i data-feather="link" class="w-4 h-4 mr-1"></i> Lihat Proyek</a>` : '';
+
+                projectCard.innerHTML = `
+                    ${projectImageHtml}
+                    <h3 class="text-xl font-semibold text-white mb-2">${project.title}</h3>
+                    <p class="text-gray-300 text-sm mb-4">${project.description}</p>
+                    ${projectLinkHtml}
+                    <div class="project-actions mt-4 ${modeToggle.checked ? '' : 'hidden'} flex space-x-2">
+                        <button class="edit-project-btn bg-yellow-600 hover:bg-yellow-700 text-white text-sm py-1 px-3 rounded flex items-center">
+                            <i data-feather="edit" class="w-4 h-4 mr-1"></i> Edit
+                        </button>
+                        <button class="delete-project-btn bg-red-600 hover:bg-red-700 text-white text-sm py-1 px-3 rounded flex items-center">
+                            <i data-feather="trash-2" class="w-4 h-4 mr-1"></i> Hapus
+                        </button>
+                    </div>
+                `;
+                projectsGrid.appendChild(projectCard);
+            });
+            feather.replace(); // Re-initialize Feather icons for newly added elements
+            addProjectEventListeners();
+        }
+
+        function addProjectEventListeners() {
+            document.querySelectorAll('.edit-project-btn').forEach(button => {
+                button.onclick = (e) => {
+                    const card = e.target.closest('.card');
+                    const index = parseInt(card.getAttribute('data-id'));
+                    editProject(index);
+                };
+            });
+
+            document.querySelectorAll('.delete-project-btn').forEach(button => {
+                button.onclick = (e) => {
+                    const card = e.target.closest('.card');
+                    const index = parseInt(card.getAttribute('data-id'));
+                    deleteProject(index);
+                };
+            });
+        }
+
+        function showModal(title, projectData = null) {
+            modalTitle.textContent = title;
+            if (projectData) {
+                projectTitleInput.value = projectData.title;
+                projectDescriptionInput.value = projectData.description;
+                projectImageInput.value = projectData.image || '';
+                projectLinkInput.value = projectData.link || '';
+                projectForm.setAttribute('data-editing-index', projectData.id);
+            } else {
+                projectForm.reset();
+                projectForm.removeAttribute('data-editing-index');
+            }
+            projectModal.classList.remove('opacity-0', 'pointer-events-none');
+            projectModal.querySelector('.modal-container').classList.remove('scale-95', 'opacity-0');
+        }
+
+        function hideModal() {
+            projectModal.classList.add('opacity-0', 'pointer-events-none');
+            projectModal.querySelector('.modal-container').classList.add('scale-95', 'opacity-0');
+        }
+
+        addProjectBtn.addEventListener('click', () => {
+            showModal('Tambah Proyek Baru');
+        });
+
+        cancelProjectBtn.addEventListener('click', hideModal);
+
+        projectForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const title = projectTitleInput.value;
+            const description = projectDescriptionInput.value;
+            const image = projectImageInput.value;
+            const link = projectLinkInput.value;
+
+            const newProject = { title, description, image, link };
+            const editingIndex = projectForm.getAttribute('data-editing-index');
+
+            if (editingIndex !== null) {
+                // Editing existing project
+                currentProjects[parseInt(editingIndex)] = newProject;
+            } else {
+                // Adding new project
+                currentProjects.push(newProject);
+            }
+
+            localStorage.setItem('myProjects', JSON.stringify(currentProjects));
+            renderProjects();
+            hideModal();
+        });
+
+        function editProject(index) {
+            const projectToEdit = currentProjects[index];
+            showModal('Edit Proyek', { ...projectToEdit, id: index });
+        }
+
+        function deleteProject(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus proyek ini?')) {
+                currentProjects.splice(index, 1); // Hapus proyek dari array
+                localStorage.setItem('myProjects', JSON.stringify(currentProjects)); // Perbarui localStorage
+                renderProjects(); // Render ulang proyek
+            }
+        }
+
+        // --- Initialize on Load ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProfileDisplay(); // Tampilkan profil yang tersimpan atau ikon default
+            renderProjects(); // Tampilkan proyek yang tersimpan
+
+            // Set initial state of admin mode based on localStorage or default to user
+            const isAdminMode = localStorage.getItem('isAdminMode') === 'true';
+            modeToggle.checked = isAdminMode;
+            toggleAdminMode(isAdminMode);
+        });
+
+        modeToggle.addEventListener('change', (event) => {
+            const isAdmin = event.target.checked;
+            localStorage.setItem('isAdminMode', isAdmin);
+            toggleAdminMode(isAdmin);
+        });
+
+        function toggleAdminMode(isAdmin) {
+            if (isAdmin) {
+                adminProfileControls.classList.remove('hidden');
+                adminControls.classList.remove('hidden');
+                if (currentProfileImage) {
+                    deleteProfileImgButton.classList.remove('hidden');
+                }
+                // Show edit/delete buttons on project cards
+                document.querySelectorAll('.project-actions').forEach(actions => {
+                    actions.classList.remove('hidden');
+                });
+            } else {
+                adminProfileControls.classList.add('hidden');
+                adminControls.classList.add('hidden');
+                deleteProfileImgButton.classList.add('hidden');
+                // Hide edit/delete buttons on project cards
+                document.querySelectorAll('.project-actions').forEach(actions => {
+                    actions.classList.add('hidden');
+                });
+            }
+            // Re-render projects to apply visibility changes
+            renderProjects();
+        }
+    </script>
+</body>
+</html>
